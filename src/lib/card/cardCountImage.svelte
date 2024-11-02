@@ -41,24 +41,28 @@
 				class="rounded-t-md w-full h-36 lg:h-auto"
 			/>
 			<div class="absolute z-10 inset-1 flex items-end justify-center pb-1 lg:pb-3">
-				<div class="text-4xl md:text-4xl xl:text-5xl font-serif text-gray-200">
-					<span
+				<div class="text-4xl md:text-4xl xl:text-5xl font-serif text-gray-200 flex items-end">
+					<div class="font-semibold">{ammo.count}/</div>
+					<div
 						class="text-base {ammoStockState === 'good'
 							? 'text-white'
 							: ammoStockState === 'warn'
 								? 'text-yellow-200'
-								: 'text-red-300'}">{ammo.restockNumber || $restockNumber}</span
-					>/<span class="font-semibold">{ammo.count} </span>
+								: 'text-red-300'}"
+					>
+						{ammo.restockNumber || $restockNumber}
+					</div>
 				</div>
 			</div>
 		</div>
 		<div class="flex flex-row items-baseline justify-between p-2 text-slate-900">
-			<div class="items-baseline">
+			<div class="w-full items-baseline">
 				<div class="font-semibold text-lg flex flex-wrap">
 					{ammo.name}
 				</div>
-				<div class="text-sm font-extralight">
-					Grain: <span class="font-semibold">{ammo.grain}</span>
+				<div class="text-sm font-extralight pr-1 truncate">
+					Grain:
+					<span class="font-semibold">{ammo.grain}</span>
 				</div>
 				<div class="text-sm font-extralight">
 					Type: <span class="font-semibold">{ammo.type}</span>
