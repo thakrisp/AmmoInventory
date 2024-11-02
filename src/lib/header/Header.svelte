@@ -2,11 +2,21 @@
 	import logo2 from './logo.png';
 	import { auth } from '../../firebase';
 	import { signOut } from 'firebase/auth';
+	import { autoSaveAmmo, user, restockNumber, userData } from '../../store/user';
+	import { goto } from '$app/navigation';
 
 	function signOutUser() {
-		signOut(auth).then(() => {
-			localStorage.clear();
-		});
+		signOut(auth)
+			.then(() => {
+				localStorage.clear();
+				restockNumber.set(100);
+				userData.set([]);
+				autoSaveAmmo.set(false);
+				user.set({ uid: '', displayName: '', email: '' });
+			})
+			.then(() => {
+				goto('/login');
+			});
 	}
 </script>
 
