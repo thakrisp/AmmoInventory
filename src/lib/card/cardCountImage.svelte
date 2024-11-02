@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { userAmmo } from '../../types';
+	import type { UserAmmo } from '../../types';
 	import Popup from '$lib/Popup.svelte';
 	import { restockNumber } from '../../store/user';
-	export let ammo: userAmmo;
+	export let ammo: UserAmmo;
 
 	let goodCard = 'bg-slate-300 hover:bg-slate-400 hover:shadow-slate-400/50';
 	let warnCard = 'bg-yellow-200 hover:bg-yellow-300 hover:shadow-yellow-300/50';
@@ -12,8 +12,8 @@
 		ammo.count <= ammo.restockNumber
 			? 'panic'
 			: ammo.count < ammo.restockNumber * 1.333
-			? 'warn'
-			: 'good';
+				? 'warn'
+				: 'good';
 	let showModal = false;
 
 	//src="https://images.unsplash.com/photo-1581956258836-259a7cdd68eb?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1171&q=80"
@@ -30,10 +30,10 @@
 		class="{ammoStockState === 'good'
 			? goodCard
 			: ammoStockState === 'warn'
-			? warnCard
-			: panicCard} rounded-md"
+				? warnCard
+				: panicCard} rounded-md"
 	>
-		<div class="relative justify-center items-center border-black ">
+		<div class="relative justify-center items-center border-black">
 			<img
 				src="https://images.unsplash.com/photo-1545270812-b631d7f05548?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1026&q=80"
 				alt=""
@@ -46,8 +46,8 @@
 						class="text-base {ammoStockState === 'good'
 							? 'text-white'
 							: ammoStockState === 'warn'
-							? 'text-yellow-200'
-							: 'text-red-300'}">{ammo.restockNumber || $restockNumber}</span
+								? 'text-yellow-200'
+								: 'text-red-300'}">{ammo.restockNumber || $restockNumber}</span
 					>/<span class="font-semibold">{ammo.count} </span>
 				</div>
 			</div>

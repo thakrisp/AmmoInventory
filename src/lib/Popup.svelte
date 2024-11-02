@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { userAmmo } from '../types';
+	import type { UserAmmo } from '../types';
 	import ErrorMessage from './ErrorMessage.svelte';
 	import { createEventDispatcher } from 'svelte';
 	import { doc, getDoc, updateDoc } from 'firebase/firestore';
@@ -12,7 +12,7 @@
 	export let name: string = '';
 	export let count: number = 0;
 	export let type: string = '';
-	export let grain: string = '';
+	export let grain: string | number = '';
 	export let restockNumber: number = $storeRestockNumber;
 	let saved = false;
 
@@ -44,9 +44,9 @@
 	// }
 	let deleteData = async () => {
 		const dataRef = doc(db, 'ammo', userUID);
-		let data: userAmmo[] = await fetchData();
+		let data: UserAmmo[] = await fetchData();
 
-		let indexToChange = data.findIndex((e: userAmmo) => e.ammoUUID === ammoUUID);
+		let indexToChange = data.findIndex((e: UserAmmo) => e.ammoUUID === ammoUUID);
 
 		if (indexToChange !== -1) {
 			data.splice(indexToChange, 1);
@@ -65,9 +65,9 @@
 
 	let saveData = async () => {
 		const dataRef = doc(db, 'ammo', userUID);
-		let data: userAmmo[] = (await fetchData()) || [];
+		let data: UserAmmo[] = (await fetchData()) || [];
 
-		let indexToChange = data.findIndex((e: userAmmo) => e.ammoUUID === ammoUUID);
+		let indexToChange = data.findIndex((e: UserAmmo) => e.ammoUUID === ammoUUID);
 
 		if (validateForm()) {
 			if (indexToChange !== -1) {

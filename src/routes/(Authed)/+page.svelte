@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import type { userAmmo } from '../../types';
+	import type { UserAmmo } from '../../types';
 	import { db } from '../../firebase';
 	import { doc, getDoc } from 'firebase/firestore';
 	import AddCard from '$lib/addCard/addCard.svelte';
@@ -10,7 +10,7 @@
 	let innerWidth = 0;
 	let loading = true;
 	//import data from '../../data.json';
-	let data: userAmmo[] = [];
+	let data: UserAmmo[] = [];
 	//$: data = [];
 	$: data.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 
@@ -33,11 +33,11 @@
 
 		if (docSnap.exists()) {
 			if (Object.keys(docSnap.data()).length !== 0) {
-				const fetchedAmmoData: userAmmo[] = Object.values(docSnap.data()?.ammo) || [];
+				const fetchedAmmoData: UserAmmo[] = Object.values(docSnap.data()?.ammo) || [];
 				data = fetchedAmmoData;
 			}
-			restockNumber.set(docSnap.data()?.restockNumber || 101);
-			localStorage.setItem('restockNumber', docSnap.data()?.restockNumber ?? 101);
+			restockNumber.set(docSnap.data()?.restockNumber || 100);
+			localStorage.setItem('restockNumber', docSnap.data()?.restockNumber ?? 100);
 
 			autoSaveAmmo.set(docSnap.data()?.autoSave === undefined ? false : docSnap.data()?.autoSave);
 			localStorage.setItem(
