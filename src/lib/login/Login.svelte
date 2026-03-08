@@ -1,32 +1,31 @@
 <script lang="ts">
-	import { createEventDispatcher } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { signInWithEmailAndPassword } from 'firebase/auth';
 	import { auth } from '../../firebase';
 	import SubmitButton from '../SubmitButton.svelte';
 	import ErrorMessage from '../ErrorMessage.svelte';
 
-	const dispatch = createEventDispatcher();
+	let { pageStatus = $bindable() } = $props();
 
-	let email = '';
-	let password = '';
-	let errorMessage = '';
-	$: isDisabled = email === '' || password === '';
+	let email = $state('');
+	let password = $state('');
+	let errorMessage = $state('');
+	let isDisabled = $state(true);
+
+	$effect(() => {
+		if (email === '' || password === '') {
+			isDisabled = true;
+		} else {
+			isDisabled = false;
+		}
+	});
 
 	if (import.meta.env.DEV) {
 		email = 'Test@test.com';
 		password = 'testPass';
 	}
 
-	let handleMessage = (_: Event) => {
-		signInUser();
-	};
-
-	function changeToForgotPassword() {
-		dispatch('forgotPassword');
-	}
-
-	async function signInUser() {
+	async function signInUser(e: Event) {
 		await signInWithEmailAndPassword(auth, email, password)
 			.then((_) => {
 				goto('/');
@@ -64,8 +63,8 @@
 		/>
 	</div>
 	<div class="flex flex-row-reverse justify-between mt-2">
-		<SubmitButton on:pageRequesting={handleMessage} {isDisabled} pageStatus={'Login'} />
-		<button on:click={changeToForgotPassword} class="underline flex self-center"
+		<SubmitButton bind:isDisabled pageStatus={'Login'} onclick={signInUser} />
+		<button onclick={() => (pageStatus = 'Reset')} class="underline flex self-center"
 			>Forgot Password</button
 		>
 	</div>

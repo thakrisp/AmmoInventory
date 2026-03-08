@@ -1,5 +1,5 @@
 interface UserAmmo {
-	ammoUUID: string,
+	ammoUUID: string;
 	name: string;
 	count: number;
 	restockNumber: number;
@@ -8,9 +8,9 @@ interface UserAmmo {
 }
 
 interface User {
-	uid: string,
-	displayName: string,
-	email: string
+	uid: string;
+	displayName: string;
+	email: string;
 }
 
-export type { UserAmmo, User }
+export type { UserAmmo, User };

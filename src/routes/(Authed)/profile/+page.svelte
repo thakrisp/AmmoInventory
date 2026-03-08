@@ -3,8 +3,9 @@
 	import { auth } from '../../../firebase';
 	import { updateEmail, updateProfile, sendPasswordResetEmail } from 'firebase/auth';
 
-	$: email = $user.email || 'no email';
-	$: displayName = $user.displayName || 'no displayName';
+	// guard against a null user value
+	let email = $state($user?.email || 'no email');
+	let displayName = $state($user?.displayName || 'no displayName');
 
 	let updateUsername = async () => {
 		if (auth.currentUser !== null) {
@@ -43,35 +44,35 @@
 	{:else}
 		<div class="flex items-end">
 			<div class="form-control w-full max-w-xs">
-				<!-- svelte-ignore a11y-label-has-associated-control -->
+				<!-- svelte-ignore a11y_label_has_associated_control -->
 				<label class="label">
 					<span class="label-text">Username</span>
 				</label>
 				<input
 					type="text"
-					on:change={(event) => (displayName = event.currentTarget.value)}
+					onchange={(event) => (displayName = event.currentTarget.value)}
 					value={displayName}
 					class="input input-bordered w-full max-w-xs"
 				/>
 			</div>
-			<button class="btn ml-2 mt-2" on:click={updateUsername}>Save</button>
+			<button class="btn ml-2 mt-2" onclick={updateUsername}>Save</button>
 		</div>
 
 		<div class="flex items-end">
 			<div class="form-control w-full max-w-xs">
-				<!-- svelte-ignore a11y-label-has-associated-control -->
+				<!-- svelte-ignore a11y_label_has_associated_control -->
 				<label class="label">
 					<span class="label-text">email Address</span>
 				</label>
 				<input
 					type="text"
-					on:change={(event) => (email = event.currentTarget.value)}
+					onchange={(event) => (email = event.currentTarget.value)}
 					value={email}
 					class="input input-bordered w-full max-w-xs"
 				/>
 			</div>
-			<button class="btn ml-2 mt-2" on:click={updateEmailAddress}>Save</button>
+			<button class="btn ml-2 mt-2" onclick={updateEmailAddress}>Save</button>
 		</div>
-		<button class="btn btn-wide mt-2" on:click={resetPassword}>Reset password</button>
+		<button class="btn btn-wide mt-2" onclick={resetPassword}>Reset password</button>
 	{/if}
 </div>

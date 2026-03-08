@@ -4,13 +4,10 @@
 	import ErrorMessage from '../ErrorMessage.svelte';
 	import SubmitButton from '../SubmitButton.svelte';
 
-	let email = '';
-	let errorMessage = '';
-	$: isDisabled = email === '';
-
-	let handleMessage = (_: Event) => {
-		resetUserPassword();
-	};
+	let { pageStatus = $bindable() } = $props();
+	let email = $state('');
+	let errorMessage = $state('');
+	let isDisabled = $derived(email === '');
 
 	let resetUserPassword = async () => {
 		sendPasswordResetEmail(auth, email)
@@ -35,6 +32,13 @@
 		class="bg-transparent border-b-2 border-black focus:outline-none"
 	/>
 	<div class="flex flex-row-reverse justify-between mt-2">
-		<SubmitButton bind:isDisabled pageStatus={'reset Password'} on:pageRequesting={handleMessage} />
+		<SubmitButton
+			{isDisabled}
+			pageStatus={'reset Password'}
+			onclick={() => {
+				resetUserPassword();
+				pageStatus = 'Login';
+			}}
+		/>
 	</div>
 </form>

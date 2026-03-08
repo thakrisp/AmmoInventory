@@ -1,8 +1,12 @@
 <script lang="ts">
-	export let name = '';
-	export let amount = 0;
+	interface cardProps {
+		name: string;
+		amount: number;
+	}
 
-	$: randomnum = Math.ceil(Math.random() * 1000);
+	let {name, amount}: cardProps = $props();
+
+	let randomnum = $derived(Math.ceil(Math.random() * 1000));
 </script>
 
 <svelte:head>

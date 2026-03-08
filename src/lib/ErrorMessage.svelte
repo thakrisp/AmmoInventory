@@ -2,7 +2,7 @@
 	import { slide } from 'svelte/transition';
 	import { bounceOut } from 'svelte/easing';
 
-	export let errorMessage = '';
+	let { errorMessage = $bindable() } = $props();
 </script>
 
 <div
@@ -10,10 +10,15 @@
 	class="bg-red-400 my-3 p-2 rounded-lg flex justify-between text-lg shadow-lg shadow-red-400/25"
 >
 	<div class="pt-1">Error: {errorMessage}</div>
-	<!-- svelte-ignore a11y-click-events-have-key-events -->
+
+	<!-- svelte-ignore a11y_click_events_have_key_events -->
+	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div
 		class="w-8 justify-center flex h-fit pt-1 hover:bg-black/5 hover:rounded-full"
-		on:click|preventDefault={() => (errorMessage = '')}
+		onclick={(e: Event) => {
+			e.preventDefault();
+			errorMessage = '';
+		}}
 	>
 		<svg
 			xmlns="http://www.w3.org/2000/svg"

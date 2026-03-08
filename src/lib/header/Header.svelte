@@ -8,11 +8,10 @@
 	function signOutUser() {
 		signOut(auth)
 			.then(() => {
-				localStorage.clear();
 				restockNumber.set(100);
 				userData.set([]);
 				autoSaveAmmo.set(false);
-				user.set({ uid: '', displayName: '', email: '' });
+				user.set(null);
 			})
 			.then(() => {
 				goto('/login');
@@ -41,7 +40,7 @@
 				class="mt-3 p-2 shadow menu menu-compact dropdown-content bg-base-100 rounded-box w-52"
 			>
 				<li>
-					<a href="/profile" class="justify-between"> Profile </a>
+					<a href="/profile" class="justify-between">Profile</a>
 				</li>
 				<li>
 					<a href="/settings"
@@ -51,7 +50,8 @@
 				</li>
 				<!-- svelte-ignore a11y-missing-attribute -->
 				<!-- svelte-ignore a11y-click-events-have-key-events -->
-				<li on:click={signOutUser}><a>Logout</a></li>
+				<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+				<li onclick={signOutUser}><a>Logout</a></li>
 			</ul>
 		</div>
 	</div>

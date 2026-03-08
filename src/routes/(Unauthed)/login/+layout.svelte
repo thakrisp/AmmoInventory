@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '../../../app.css';
+	let { children } = $props();
 </script>
 
 <svelte:head>
@@ -7,7 +8,7 @@
 </svelte:head>
 
 <div class="login text-slate-900">
-	<slot class="" />
+	{@render children?.()}
 </div>
 
 <style>

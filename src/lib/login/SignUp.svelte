@@ -6,17 +6,14 @@
 	import ErrorMessage from '$lib/ErrorMessage.svelte';
 	import SubmitButton from '$lib/SubmitButton.svelte';
 
-	let username = '';
-	let email = '';
-	let password = '';
-	let confirmPassword = '';
-	let errorMessage = '';
-	$: isDisabled =
-		email === '' || username === '' || password === '' || password !== confirmPassword;
-
-	let handleMessage = (_: Event) => {
-		signUpUser();
-	};
+	let username = $state('');
+	let email = $state('');
+	let password = $state('');
+	let confirmPassword = $state('');
+	let errorMessage = $state('');
+	let isDisabled = $derived(
+		email === '' || username === '' || password === '' || password !== confirmPassword
+	);
 
 	function signUpUser() {
 		if (email !== null && password !== null) {
@@ -36,7 +33,7 @@
 					}
 				})
 				.catch((error) => {
-					errorMessage = error.message;
+					errorMessage = 'There was an issue signing up';
 				});
 		}
 	}
@@ -98,6 +95,6 @@
 		/>
 	</div>
 	<div class="flex flex-row-reverse justify-between mt-2">
-		<SubmitButton on:pageRequesting={handleMessage} bind:isDisabled pageStatus={'Sign Up'} />
+		<SubmitButton {isDisabled} pageStatus={'Sign Up'} onclick={signUpUser} />
 	</div>
 </form>
